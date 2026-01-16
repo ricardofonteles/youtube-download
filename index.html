@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>YouTube Downloader</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .box {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 10px;
+      width: 350px;
+    }
+    input, select, button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+    }
+    button {
+      background: #22c55e;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>⬇️ YouTube Downloader</h2>
+  <input id="url" type="text" placeholder="Cole o link do YouTube">
+  <select id="type">
+    <option value="video">🎥 Vídeo (MP4)</option>
+    <option value="audio">🎧 Áudio (MP3)</option>
+  </select>
+  <select id="quality">
+    <option value="highest">Alta qualidade</option>
+    <option value="lowest">Baixa qualidade</option>
+  </select>
+  <button onclick="download()">Baixar</button>
+</div>
+
+<script>
+function download() {
+  const url = document.getElementById("url").value;
+  const type = document.getElementById("type").value;
+  const quality = document.getElementById("quality").value;
+
+  if (!url) {
+    alert("Cole um link do YouTube!");
+    return;
+  }
+
+  window.location.href =
+    `/download?url=${encodeURIComponent(url)}&type=${type}&quality=${quality}`;
+}
+</script>
+
+</body>
+</html>
